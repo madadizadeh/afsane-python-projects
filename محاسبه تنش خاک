@@ -1,0 +1,18 @@
+file=open("soil_data.csv","w")
+file.write("gama,phi,c,h\n18,30,10,2\n20,32,12,3\n19,28,5,2.5\n22,35,15,4\n21,31,9,3\n")
+file.close()
+import pandas as pd
+soil=pd.read_csv("soil_data.csv")
+print(soil)
+soil["sigma"]=soil["gama"]*soil["h"]
+print(soil)
+print(soil[soil["gama"]>19])
+df=soil.sort_values("sigma",ascending=False)
+df
+print(soil["gama"].mean())
+print(soil["sigma"].max())
+print(soil["phi"].min())
+df.to_csv("soil_result.csv",index=False)
+import matplotlib.pyplot as plt
+plt.scatter(soil["gama"],soil["sigma"])
+plt.show()
