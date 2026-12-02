@@ -1,0 +1,29 @@
+import matplotlib.pyplot as plt 
+import numpy as np 
+import pandas as pd
+gama1=float(input("gama1"))
+gama2=float(input("gama2"))
+gama3=float(input("gama3"))
+gama4=float(input("gama4"))
+gama=[gama1,gama2,gama3,gama4]
+
+
+phi1=float(input("phi1" ))
+phi2=float(input("phi2"))
+phi3=float(input("phi3"))
+phi4=float(input("phi4"))
+phi=[phi1,phi2,phi3,phi4]
+
+c1=float(input("c1"))
+c2=float(input("c2"))
+c3=float(input("c3"))
+c4=float(input("c4"))
+c=[c1,c2,c3,c4]
+
+h1=float(input("h1"))
+h2=float(input("h2"))
+h3=float(input("h3"))
+h4=float(input("h4"))
+h=[h1,h2,h3,h4]
+soil_pd=pd.DataFrame({"gama":gama,"phi":phi,"c":c,"h":h})
+soil_pd
